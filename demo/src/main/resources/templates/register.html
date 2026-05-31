@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Kayıt Ol - Pastel Kütüphane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FFF5F7;
+            --bg-secondary: #F8F0FF;
+            --text-primary: #4A4A6A;
+            --text-secondary: #7A7A9A;
+            --accent-pink: #FFB6C1;
+            --accent-lavender: #D8BFD8;
+            --accent-mint: #98D8C8;
+            --white: #FFFFFF;
+            --shadow: rgba(74, 74, 106, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFF0F5 0%, #F0F8FF 50%, #F5FFF5 100%);
+            position: relative;
+        }
+
+        .auth-container::before {
+            content: ''; position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--accent-pink) 0%, transparent 70%);
+            top: -100px; right: -100px; opacity: 0.4; border-radius: 50%;
+        }
+
+        .auth-container::after {
+            content: ''; position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--accent-lavender) 0%, transparent 70%);
+            bottom: -150px; left: -150px; opacity: 0.3; border-radius: 50%;
+        }
+
+        .auth-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .auth-logo { text-align: center; margin-bottom: 25px; }
+        .auth-logo h1 {
+            font-size: 2rem; font-weight: 800; margin-bottom: 5px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-lavender));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .auth-logo p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.9rem; }
+
+        .form-control {
+            width: 100%; padding: 12px 16px; border: 2px solid #F0E6FF; border-radius: 14px;
+            font-family: 'Nunito', sans-serif; font-size: 1rem; color: var(--text-primary);
+            background: #FAFAFF; transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            outline: none; border-color: var(--accent-lavender); background: var(--white);
+            box-shadow: 0 0 0 4px rgba(216, 191, 216, 0.2);
+        }
+
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 14px;
+            font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease; margin-top: 10px; margin-bottom: 10px;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-mint), #88D8B0);
+            color: white; box-shadow: 0 4px 15px rgba(152, 216, 200, 0.4);
+        }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(152, 216, 200, 0.5); }
+
+        .auth-links { text-align: center; margin-top: 15px; font-size: 0.9rem; }
+        .auth-links a { color: var(--accent-lavender); text-decoration: none; font-weight: 700; cursor: pointer; transition: color 0.3s; }
+        .auth-links a:hover { color: var(--accent-pink); }
+
+        .alert-error { background-color: #ffe4e6; color: #e11d48; padding: 10px; border-radius: 12px; text-align: center; margin-bottom: 15px; font-weight: 600; font-size: 0.9rem;}
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-logo">
+            <h1>✨ Yeni Hesap</h1>
+            <p>Kütüphanemize katılın</p>
+        </div>
+
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ad</label>
+                    <input type="text" name="firstName" class="form-control" placeholder="Adınız" required>
+                </div>
+                <div class="form-group">
+                    <label>Soyad</label>
+                    <input type="text" name="lastName" class="form-control" placeholder="Soyadınız" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Kullanıcı Adı</label>
+                <input type="text" name="username" class="form-control" placeholder="Örn: ahmet123" required>
+            </div>
+
+            <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" name="email" class="form-control" placeholder="ornek@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>TC Kimlik Numarası</label>
+                <input type="text" name="tcNo" class="form-control" placeholder="11 haneli TC No" required maxlength="11" pattern="[0-9]{11}" title="Lütfen 11 haneli sayısal TC Kimlik Numaranızı girin.">
+            </div>
+
+            <div class="form-group">
+                <label>Şifre</label>
+                <input type="password" name="password" class="form-control" placeholder="En az 6 karakter" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-success">Hesap Oluştur 🎉</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Zaten hesabınız var mı? <a th:href="@{/login}">Giriş yapın 🔐</a></p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
